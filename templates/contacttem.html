@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thanks — We Received Your Message</title>
+
+  <style>
+    body { margin:0; padding:0; background:#0b0b0b; font-family:Helvetica, Arial, sans-serif; }
+    .email-wrap { max-width:600px; margin:28px auto; background:#070707; border-radius:14px; 
+      overflow:hidden; box-shadow:0 12px 38px rgba(0,0,0,0.65); border:1px solid rgba(255,220,150,0.08);}
+    .inner { padding:32px; color:#f3f3f3; }
+    .brand { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+    .brand h1 { font-size:22px; margin:0; color:#f7e9c8; letter-spacing:0.7px; }
+
+    h2 { color:#f7e9c8; font-size:23px; margin:10px 0 8px; }
+    p { color:#dcd6c2; font-size:15px; line-height:1.55; }
+
+    .card {
+      background:linear-gradient(180deg, rgba(255,238,195,0.08), rgba(255,238,195,0.03));
+      border-radius:12px; padding:20px; margin-top:16px;
+      border:1px solid rgba(255,220,150,0.10);
+    }
+
+    .muted { color:#a79b7f; font-size:13px; }
+
+    .footer {
+      text-align:center; font-size:12px; color:#7f7863; margin-top:24px;
+      letter-spacing:0.3px;
+    }
+
+    /* ───────────────────────────── */
+    /* ANIMATED SVG STYLES          */
+    /* ───────────────────────────── */
+    .svg-main { width:150px; height:150px; display:block; margin:0 auto; }
+
+    @keyframes rotate {
+      from { transform:rotate(0deg); }
+      to   { transform:rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0% { transform:scale(0.92); opacity:0.95; }
+      70% { transform:scale(1.12); opacity:0.55; }
+      100% { transform:scale(0.92); opacity:0.95; }
+    }
+
+    .ring { animation:rotate 7s linear infinite; transform-origin:75px 75px; }
+    .core { animation:pulse 1.8s ease-out infinite; transform-origin:75px 75px; }
+
+    /* floating particles */
+    @keyframes floatUp {
+      0% { opacity:0.0; transform:translateY(12px); }
+      50% { opacity:0.8; }
+      100% { opacity:0; transform:translateY(-18px); }
+    }
+
+    .particle {
+      animation: floatUp 2.6s infinite ease-out;
+    }
+
+    @media only screen and (max-width:420px) {
+      .inner { padding:22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="email-wrap" role="article">
+    <div class="inner">
+
+      <!-- Brand -->
+      <div class="brand">
+        <img alt="logo" src="https://CryptoCoin/static/img/icon-1.png"
+             width="46" height="46" style="border-radius:10px; display:block;">
+        <h1>CryptoCoin</h1>
+      </div>
+
+      <!-- Animated SVG -->
+      <div class="hero" style="text-align:center; padding:6px 0 22px;">
+        <svg class="svg-main" viewBox="0 0 150 150">
+          
+          <!-- Rotating Gold Ring -->
+          <circle class="ring" cx="75" cy="75" r="55" 
+                  stroke="#d3b45a" stroke-width="4" stroke-opacity="0.25"
+                  fill="none" />
+
+          <!-- Inner glow ring -->
+          <circle cx="75" cy="75" r="42"
+                  stroke="#f7e9c8" stroke-width="2" stroke-opacity="0.12"
+                  fill="none">
+            <animate attributeName="r" values="40;44;40" dur="3s" repeatCount="indefinite"/>
+          </circle>
+
+          <!-- Pulsing Core -->
+          <circle class="core" cx="75" cy="75" r="18" fill="#cda74e" opacity="0.98">
+            <animate attributeName="r" values="16;20;16" dur="1.8s" repeatCount="indefinite"/>
+          </circle>
+
+          <!-- Checkmark -->
+          <path d="M58 76 L70 88 L98 60"
+                stroke="#0b0b0b" stroke-width="6" 
+                stroke-linecap="round" stroke-linejoin="round"
+                fill="none" opacity="0.94">
+            <animate attributeName="stroke-dasharray" values="0 80;80 0" dur="1s" fill="freeze" />
+          </path>
+
+          <!-- Floating particles -->
+          <circle class="particle" cx="75" cy="36" r="3" fill="#ffe9a8">
+            <animate attributeName="opacity" values="0;0.7;0" dur="2.6s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="particle" cx="108" cy="70" r="2.2" fill="#f7e9c8" style="animation-delay:0.4s;">
+            <animate attributeName="opacity" values="0;0.7;0" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="particle" cx="48" cy="88" r="2.6" fill="#ffe09c" style="animation-delay:0.9s;">
+            <animate attributeName="opacity" values="0;0.7;0" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+
+        </svg>
+      </div>
+
+      <!-- Content -->
+      <div class="card">
+        <h2>Thanks, {{ name }} — we got your message</h2>
+        <p>Your message has been received and our team will review it shortly.</p>
+
+        <p><strong>Summary:</strong></p>
+        <p class="muted">
+          <strong>From:</strong> {{ name }} — {{ email }}<br>
+          <strong>Subject:</strong> {{ subject|default:"(no subject)" }}
+        </p>
+
+        <p style="margin-top:8px;">Message preview:</p>
+        <p style="background:rgba(0,0,0,0.22); padding:14px; border-radius:10px; color:#efe7cf;">
+          {{ message|linebreaksbr }}
+        </p>
+      </div>
+
+      <p class="muted" style="margin-top:16px;">
+        We’ll reply as soon as possible. If your request is urgent, simply reply to this email.
+      </p>
+
+      <div class="footer">
+        © {{ now|date:"Y" }} CryptoCoin — Crafted with precision & care
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

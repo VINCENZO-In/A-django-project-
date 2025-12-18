@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* ---------- DETAIL PAGE LAYOUT ---------- */
+    .detail-page-wrapper {
+        background: #fff;
+    }
+
+    /* 1. HERO BANNER - Reduced Height */
+    .detail-hero {
+        position: relative;
+        min-height: 40vh; /* Was 60vh, now smaller */
+        height: auto; 
+        display: flex;
+        align-items: flex-end; /* Align text to bottom */
+        padding-bottom: 60px;
+        padding-top: 100px; 
+        background-color: #0f172a; 
+        overflow: hidden;
+    }
+
+    .detail-hero-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; 
+        z-index: 0;
+        opacity: 0.4; /* Darker for better text readability */
+        filter: blur(8px); /* Stronger blur to focus on text */
+        transform: scale(1.1); 
+    }
+
+    .detail-hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, #0f172a 5%, transparent 100%);
+        z-index: 1;
+    }
+
+    .detail-hero-content {
+        position: relative;
+        z-index: 3;
+        color: white;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+        text-align: center; /* Center the title */
+    }
+
+    /* 2. MAIN IMAGE - Made Smaller */
+    .main-feature-image-wrapper {
+        max-width: 700px; /* <--- CONTROLS IMAGE SIZE (Was 1000px) */
+        margin: -50px auto 40px; /* Pulls image up slightly over banner */
+        position: relative;
+        z-index: 4;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        background: white;
+        border: 4px solid white; /* Nice white border frame */
+    }
+
+    .main-feature-image-wrapper img {
+        width: 100%;
+        height: auto; 
+        display: block;
+    }
+
+    /* ---------- CONTENT AREA ---------- */
+    .content-container {
+        max-width: 700px; /* Matches image width for alignment */
+        margin: 0 auto;
+        padding: 0 20px 80px;
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    .blog-text {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: #334155;
+    }
+    
+    .blog-text p {
+        margin-bottom: 1.5rem;
+    }
+
+    /* ---------- BADGES & TITLE ---------- */
+    .badge-category-hero {
+        background: #16D5FF;
+        color: white;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    .detail-title {
+        font-size: 2.5rem; /* Slightly smaller title */
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 20px;
+    }
+
+    .author-meta {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        font-weight: 600;
+        color: rgba(255,255,255,0.7);
+        font-size: 0.9rem;
+    }
+
+    /* Floating Back Button */
+    .btn-back-floating {
+        position: fixed;
+        top: 100px;
+        left: 40px;
+        z-index: 99;
+        background: white;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        color: #0f172a;
+        transition: all 0.3s ease;
+    }
+
+    .btn-back-floating:hover {
+        background: #16D5FF;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+        .detail-title { font-size: 2rem; }
+        .detail-hero { min-height: 35vh; }
+        .btn-back-floating { top: 80px; left: 15px; width: 40px; height: 40px; }
+        .main-feature-image-wrapper { margin-top: -30px; border-radius: 12px; width: 90%; }
+    }
+</style>
+<!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0 px-4 px-lg-5">
+        <a href="index.html" class="navbar-brand d-flex align-items-center">
+            <h2 class="m-0 text-primary"><img class="img-fluid me-2" src="static/img/icon-1.png" alt="" style="width: 45px;">CryptoCoin</h2>
+        </a>
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-4 py-lg-0">
+                <a href="{% url 'index' %}" class="nav-item nav-link ">Home</a>
+                <a href="{% url 'about' %}" class="nav-item nav-link ">About</a>
+                <a href="{% url 'service' %}" class="nav-item nav-link">Service</a>
+                <a href="{% url 'roadmap' %}" class="nav-item nav-link">Roadmap</a>
+                <div class="nav-item dropdown active">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                  <div class="dropdown-menu shadow-sm m-0">
+                        <a href="{% url 'feature' %}" class="dropdown-item">Feature🔥</a>
+                        <a href="{% url 'token' %}" class="dropdown-item">Token Sale🤑</a>
+                        <a href="{% url 'faq' %}" class="dropdown-item">FAQs🙉</a>
+                        <a href="{% url '404' %}" class="dropdown-item">404 Page😶‍🌫️</a>
+                        <a href="{% url 'blog' %}" class="dropdown-item" >blog😞</a>
+                    </div>
+                </div>
+                <a href="{% url 'contact' %}" class="nav-item nav-link">Contact</a>
+            </div>
+            <div class="h-100 d-lg-inline-flex align-items-center d-none">
+                <a class="btn btn-square rounded-circle bg-light text-primary me-2" href=""><i class="fab fa-facebook-f"></i></a>
+                <a class="btn btn-square rounded-circle bg-light text-primary me-2" href=""><i class="fab fa-twitter"></i></a>
+                <a class="btn btn-square rounded-circle bg-light text-primary me-0" href=""><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        {% if user.is_authenticated %}
+<div class="dropdown">
+    <button class="btn btn--primary dropdown-toggle" data-bs-toggle="dropdown">
+        👨‍💻 {{ user.username }}
+    </button>
+    <ul class="dropdown-menu"> 
+        <li><a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item">Logout</button>
+            </form>
+        </li>
+    </ul>
+</div>
+{% else %}
+<div class="ms-3 d-flex">
+    <a href="{% url 'login' %}" class="uni-btn me-2">Login</a>
+    <a href="{% url 'signup' %}" class="uni-btn">Sign Up</a>
+</div>
+{% endif %}
+
+    </nav>
+    <!-- Navbar End -->
+
+<div class="detail-page-wrapper">
+    
+    <a href="{% url 'blog' %}" class="btn-back-floating animate__animated animate__fadeInLeft">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <div class="detail-hero">
+        {% if post.image %}
+            <img class="detail-hero-img animate__animated animate__fadeIn" src="{{ post.image.url }}" alt="bg">
+        {% else %}
+            <img class="detail-hero-img animate__animated animate__fadeIn" src="https://source.unsplash.com/random/1200x600/?{{ post.category }}" alt="bg">
+        {% endif %}
+        
+        <div class="detail-hero-content animate__animated animate__fadeInUp">
+            <span class="badge-category-hero">{{ post.get_category_display }}</span>
+            <h1 class="detail-title">{{ post.title }}</h1>
+            <div class="author-meta">
+                <span><i class="far fa-calendar-alt me-2"></i> {{ post.created_at|date:"F d, Y" }}</span>
+                <span><i class="far fa-clock me-2"></i> 5 min read</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+        <div class="main-feature-image-wrapper">
+             {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% else %}
+                <img src="https://source.unsplash.com/random/800x600/?{{ post.category }}" alt="Random">
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="content-container animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+        <div class="blog-text">
+            {{ post.content|linebreaks }}
+        </div>
+
+        <hr class="my-5" style="opacity: 0.1;">
+
+        <div class="d-flex align-items-center justify-content-between p-4 bg-light rounded-3">
+            <h6 class="fw-bold m-0 text-dark">Share this article:</h6>
+            <div class="d-flex gap-2">
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle" style="width: 35px; height: 35px; display: grid; place-items: center;"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle" style="width: 35px; height: 35px; display: grid; place-items: center;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle" style="width: 35px; height: 35px; display: grid; place-items: center;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
